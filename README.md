@@ -1,2 +1,5 @@
-# alfaz-greetings
-A romantic Punjabi song greeting with synchronized lyrics and animated artwork.
+# Alfaz — Teri Meri Kahani
+
+A romantic Punjabi greeting with animated roses, couple artwork, and a WhatsApp share link.
+
+Creator: **Akshay Ashtekar**

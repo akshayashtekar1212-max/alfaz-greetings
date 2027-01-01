@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfaz — Teri Meri Kahani</title>
+  <meta name="description" content="A romantic Punjabi song greeting with synchronized lyrics, roses, and an animated couple.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alfaz — Teri Meri Kahani">
+  <meta property="og:description" content="A romantic Punjabi song greeting with synchronized lyrics, roses, and an animated couple.">
+  <meta property="og:url" content="https://akshayashtekar1212-max.github.io/alfaz-greetings/">
+  <meta property="og:image" content="https://akshayashtekar1212-max.github.io/alfaz-greetings/assets/share-preview.png">
+  <meta property="og:image:alt" content="Alfaz romantic Punjabi greeting">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+Gurmukhi:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#fff8ed; --ink:#3b241d; --rose:#c94d67; --deep:#7d1f34; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Poppins,sans-serif; color:var(--ink); overflow:hidden; background:#f5dfc8; }
+    .scene { position:relative; width:100%; height:100vh; min-height:620px; display:grid; grid-template-columns:42% 58%; overflow:hidden; }
+    .photo-panel { position:relative; overflow:hidden; background:#8e6554; }
+    .photo-panel::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent 60%,rgba(75,35,28,.18)); }
+    .photo { position:absolute; inset:-3%; width:106%; height:106%; object-fit:cover; filter:saturate(.72) sepia(.12); transition:opacity 1.2s ease, transform 7s ease; }
+    .photo.next { opacity:0; }
+    .photo.show { opacity:.72; }
+    .photo-main { opacity:.78; }
+    .paper-panel { position:relative; display:flex; align-items:center; justify-content:center; background:var(--cream); }
+    .paper-panel::before { content:""; position:absolute; inset:0; opacity:.32; background-image:radial-gradient(#d9bba5 0.6px,transparent 0.7px); background-size:7px 7px; }
+    .card { position:relative; z-index:2; width:min(660px,82%); }
+    .eyebrow { display:flex; align-items:center; gap:12px; margin-bottom:42px; font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:#9a7765; }
+    .eyebrow::after { content:""; width:58px; height:1px; background:#cbb8a7; }
+    .lyric { min-height:210px; display:flex; flex-direction:column; justify-content:center; }
+    .lyric p { margin:0; max-width:620px; font-family:"Noto Serif Gurmukhi","Cormorant Garamond",serif; font-size:clamp(31px,4vw,55px); line-height:1.38; font-weight:600; letter-spacing:-.025em; }
+    .lyric p .accent { color:var(--rose); }
+    .lyric small { margin-top:18px; font-family:"Cormorant Garamond",serif; font-size:15px; color:#9a7765; }
+    .footer { position:absolute; left:9%; right:9%; bottom:38px; z-index:3; display:flex; align-items:center; justify-content:space-between; }
+    .creator { font-family:"Cormorant Garamond",serif; font-size:16px; }
+    .creator span { display:block; font-family:Poppins,sans-serif; font-size:8px; letter-spacing:.28em; text-transform:uppercase; color:#9a7765; margin-bottom:3px; }
+    .controls { display:flex; align-items:center; gap:16px; }
+    .music { width:48px; height:48px; border:1px solid #d6c3b3; border-radius:50%; background:transparent; color:var(--deep); cursor:pointer; display:grid; place-items:center; transition:.3s; }
+    .music:hover { background:#fff; transform:scale(1.05); }
+    .whatsapp-share { width:44px; height:44px; border:0; border-radius:50%; background:#25a667; color:white; cursor:pointer; display:grid; place-items:center; font:600 12px Poppins,sans-serif; transition:.3s; }
+    .whatsapp-share:hover { background:#16834f; transform:scale(1.05); }
+    .music-bars { display:flex; align-items:center; gap:3px; height:18px; }
+    .music-bars i { width:2px; height:6px; border-radius:2px; background:var(--deep); display:block; }
+    .music.playing .music-bars i { animation:beat .7s ease-in-out infinite alternate; }
+    .music.playing .music-bars i:nth-child(2){animation-delay:.18s}.music.playing .music-bars i:nth-child(3){animation-delay:.35s}
+    @keyframes beat { from{height:5px} to{height:17px} }
+    .progress { display:flex; align-items:center; gap:8px; }
+    .dot { width:5px; height:5px; border-radius:50%; background:#d3c1b2; transition:.35s; }
+    .dot.active { width:24px; border-radius:8px; background:var(--rose); }
+    .rose { position:absolute; z-index:4; width:180px; right:-64px; bottom:-74px; filter:drop-shadow(0 18px 20px rgba(84,42,35,.24)); transform:rotate(-12deg); pointer-events:none; }
+    .petals { position:absolute; inset:0; z-index:3; pointer-events:none; }
+    .petal { position:absolute; width:9px; height:14px; border-radius:100% 0 100% 0; background:#b84a61; opacity:.65; animation:fall 10s linear infinite; }
+    @keyframes fall { from{transform:translateY(-12vh) rotate(0deg)} to{transform:translateY(112vh) rotate(540deg)} }
+    .burst-petal { position:fixed; z-index:10; width:11px; height:17px; border-radius:100% 0 100% 0; background:linear-gradient(145deg,#ee9ba5,#a92745); pointer-events:none; box-shadow:0 2px 6px #70263b35; animation:petal-lift 1.8s cubic-bezier(.15,.7,.35,1) forwards; }
+    @keyframes petal-lift { 0%{opacity:.95;transform:translate(0,0) rotate(0) scale(.8)} 25%{opacity:1} 100%{opacity:0;transform:translate(var(--drift),-150px) rotate(var(--spin)) scale(1.15)} }
+    .play-hint { display:block; min-height:20px; margin-top:20px; color:#9a7765; font-size:11px; letter-spacing:.04em; }
+    .play-hint[hidden] { display:none; }
+    .music.playing .music-bars i { animation:beat .7s ease-in-out infinite alternate; }
+    .music.paused .music-bars i { animation-play-state:paused; }
+    .fade { animation:fadeIn .7s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+    @media(max-width:760px){
+      body{overflow:auto}.scene{grid-template-columns:1fr; grid-template-rows:38vh 62vh; min-height:700px}.photo-panel{grid-row:1}.photo-panel::after{background:linear-gradient(0deg,rgba(70,35,28,.16),transparent)}
+      .paper-panel{grid-row:2}.card{width:82%;}.eyebrow{margin-bottom:18px}.lyric{min-height:170px}.lyric p{font-size:clamp(25px,7vw,38px)}
+      .footer{bottom:24px}.rose{width:125px;right:-38px;bottom:-48px}.creator{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <section class="photo-panel" aria-label="Romantic garden and rose images">
+      <img class="photo photo-main" id="photoA" alt="Illustration of a couple in a romantic garden" src="assets/couple.svg">
+      <img class="photo next" id="photoB" alt="Illustration of red roses" src="assets/rose.svg">
+    </section>
+
+    <section class="paper-panel">
+      <div class="card">
+        <div class="eyebrow">Alfaz · Greetings</div>
+        <div class="lyric" id="lyric" aria-live="polite">
+          <p>Baagan vichon main te <span class="accent">tode tere layi gulab</span> ve</p>
+        </div>
+        <small class="play-hint" id="playHint">Song starting… tap anywhere for rose petals</small>
+      </div>
+
+      <div class="footer">
+        <div class="creator"><span>Created by</span>Akshay Ashtekar</div>
+        <div class="controls">
+          <div class="progress" id="progress"></div>
+          <button class="whatsapp-share" id="whatsappShare" type="button" aria-label="Share on WhatsApp" title="Share on WhatsApp">WA</button>
+          <button class="music" id="music" aria-label="Play music">
+            <span class="music-bars"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+
+      <svg class="rose" viewBox="0 0 220 220" aria-label="Red rose illustration">
+        <defs><radialGradient id="rg" cx="35%" cy="30%"><stop offset="0" stop-color="#ef9aa4"/><stop offset=".45" stop-color="#ca5267"/><stop offset="1" stop-color="#8d263c"/></radialGradient></defs>
+        <path d="M105 202c-4-46 2-77 17-112" fill="none" stroke="#53714b" stroke-width="8" stroke-linecap="round"/><path d="M119 144c-28-10-46-2-51 13 24 12 42 5 51-13Z" fill="#718b62"/><path d="M125 170c25-15 45-10 52 4-20 17-39 13-52-4Z" fill="#718b62"/>
+        <g transform="translate(52 10)"><ellipse cx="61" cy="62" rx="48" ry="31" fill="url(#rg)" transform="rotate(-20 61 62)"/><ellipse cx="65" cy="54" rx="32" ry="43" fill="url(#rg)" transform="rotate(20 65 54)"/><ellipse cx="57" cy="59" rx="23" ry="30" fill="#ad3850"/><path d="M42 55c12-16 28-17 38-8-15 2-24 10-38 8Z" fill="#ed96a1"/><ellipse cx="61" cy="61" rx="12" ry="15" fill="#782335"/><path d="M55 57c8-8 16-7 21-1-7 3-12 7-21 1Z" fill="#dc7a87"/></g>
+      </svg>
+    </section>
+  </main>
+  <div class="petals" id="petals"></div>
+
+<script>  const lyrics = [
+    'Baagan vichon main te <span class="accent">tode tere layi gulab</span> ve',
+    'Main te bas kehnda rehnda <span class="accent">aap janab</span> ve',
+    'Tu te taareyan ton vi <span class="accent">sohna</span> ae',
+    'Tere varga <span class="accent">koi na hona</span> ae'
+  ];
+  const photos = [
+    {src:'assets/couple.svg',alt:'Illustration of a couple in a romantic garden'},
+    {src:'assets/rose.svg',alt:'Illustration of red roses'},
+    {src:'assets/love-couple.svg',alt:'Animated illustration of a loving couple with floating hearts'},
+    {src:'assets/couple.svg',alt:'Illustration of a couple in a romantic garden'}
+  ];
+  let index=0, photoIndex=0, timer, audioCtx, playing=false, nodes=[];
+  const lyric=document.getElementById('lyric'), progress=document.getElementById('progress'), a=document.getElementById('photoA'), b=document.getElementById('photoB');
+  const musicButton=document.getElementById('music'), playHint=document.getElementById('playHint');
+  lyrics.forEach((_,i)=>{const d=document.createElement('i');d.className='dot'+(i===0?' active':'');progress.appendChild(d)});
+  function showLyric(){
+    const text=lyrics[index]; lyric.classList.remove('fade'); void lyric.offsetWidth; lyric.innerHTML=`<p>${text}</p>`; lyric.classList.add('fade');
+    [...progress.children].forEach((d,i)=>d.classList.toggle('active',i===index));
+  }
+  function changePhoto(){
+    photoIndex=(photoIndex+1)%photos.length; const active=document.querySelector('.photo-main'), next=active===a?b:a; next.src=photos[photoIndex].src; next.alt=photos[photoIndex].alt; next.onload=()=>{next.classList.add('show','photo-main');active.classList.remove('photo-main','show');setTimeout(()=>next.classList.remove('next'),50)};
+  }
+  function advance(){ index=(index+1)%lyrics.length;showLyric();changePhoto(); }
+  timer=setInterval(advance,4500);
+  for(let i=0;i<18;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDelay=(-Math.random()*10)+'s';p.style.animationDuration=(7+Math.random()*7)+'s';document.getElementById('petals').appendChild(p)}
+  function releasePetals(x,y){
+    for(let i=0;i<12;i++){const petal=document.createElement('i');petal.className='burst-petal';petal.style.left=x+'px';petal.style.top=y+'px';petal.style.setProperty('--drift',(Math.random()*220-110)+'px');petal.style.setProperty('--spin',(Math.random()*720-360)+'deg');petal.style.animationDelay=(Math.random()*.18)+'s';document.body.appendChild(petal);petal.addEventListener('animationend',()=>petal.remove(),{once:true});}
+  }
+  function stopMusic(){ nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[]; }
+  function startMusic(){
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    const gain=audioCtx.createGain();gain.gain.value=.035;gain.connect(audioCtx.destination);
+    const notes=[261.63,329.63,392,523.25,440,392,329.63,293.66];let step=0;
+    function play(){if(!playing)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[step%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.4,audioCtx.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.9);o.connect(g);g.connect(gain);o.start();o.stop(audioCtx.currentTime+1);nodes.push(o);step++;setTimeout(play,700)}play();
+  }
+  document.addEventListener('pointerdown',event=>{if(event.isPrimary)releasePetals(event.clientX,event.clientY)});
+  document.getElementById('whatsappShare').addEventListener('click',()=>{const shareUrl='https://akshayashtekar1212-max.github.io/alfaz-greetings/';const message=`Alfaz — Teri Meri Kahani\n${shareUrl}`;window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer')});
+  musicButton.addEventListener('click',()=>{playing=!playing;musicButton.classList.toggle('playing',playing);musicButton.setAttribute('aria-label',playing?'Pause music':'Play music');playHint.hidden=true;if(playing)startMusic();else stopMusic();});
+</script>
+</body>
+</html>
