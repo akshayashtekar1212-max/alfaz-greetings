@@ -39,13 +39,6 @@
     .creator { font-family:"Cormorant Garamond",serif; font-size:16px; }
     .creator span { display:block; font-family:Poppins,sans-serif; font-size:8px; letter-spacing:.28em; text-transform:uppercase; color:#9a7765; margin-bottom:3px; }
     .controls { display:flex; align-items:center; gap:16px; }
-    .music { width:48px; height:48px; border:1px solid #d6c3b3; border-radius:50%; background:transparent; color:var(--deep); cursor:pointer; display:grid; place-items:center; transition:.3s; font-size:15px; padding-left:3px; }
-    .music:hover { background:#fff; transform:scale(1.05); }
-    .youtube-modal { position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(35,22,20,.78); }
-    .youtube-modal.open { display:flex; }
-    .youtube-dialog { position:relative; width:min(720px,100%); padding:14px; border:1px solid #e5cfc0; border-radius:18px; background:var(--cream); box-shadow:0 20px 70px #21120f55; }
-    .youtube-dialog iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:10px; background:#21120f; }
-    .youtube-close { display:block; margin:12px 0 0 auto; padding:9px 16px; border:1px solid #d6c3b3; border-radius:24px; background:transparent; color:var(--deep); font:500 12px Poppins,sans-serif; cursor:pointer; }
     .whatsapp-share { width:44px; height:44px; border:0; border-radius:50%; background:#25a667; color:white; cursor:pointer; display:grid; place-items:center; font:600 12px Poppins,sans-serif; transition:.3s; }
     .whatsapp-share:hover { background:#16834f; transform:scale(1.05); }
     .progress { display:flex; align-items:center; gap:8px; }
@@ -89,7 +82,6 @@
         <div class="controls">
           <div class="progress" id="progress"></div>
           <button class="whatsapp-share" id="whatsappShare" type="button" aria-label="Share on WhatsApp" title="Share on WhatsApp">WA</button>
-          <button class="music" id="music" type="button" aria-label="Play song on YouTube" title="Play song on YouTube">▶</button>
         </div>
       </div>
 
@@ -101,13 +93,6 @@
     </section>
   </main>
   <div class="petals" id="petals"></div>
-  <div class="youtube-modal" id="youtubeModal" role="dialog" aria-modal="true" aria-label="YouTube song player">
-    <div class="youtube-dialog">
-      <iframe id="youtubePlayer" title="Play the song on YouTube" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <button class="youtube-close" id="youtubeClose" type="button">Close player</button>
-    </div>
-  </div>
-
 <script>  const lyrics = [
     'Baagan vichon main te <span class="accent">tode tere layi gulab</span> ve',
     'Main te bas kehnda rehnda <span class="accent">aap janab</span> ve',
@@ -122,7 +107,6 @@
   ];
   let index=0, photoIndex=0;
   const lyric=document.getElementById('lyric'), progress=document.getElementById('progress'), a=document.getElementById('photoA'), b=document.getElementById('photoB');
-  const musicButton=document.getElementById('music'), youtubeModal=document.getElementById('youtubeModal'), youtubePlayer=document.getElementById('youtubePlayer');
   lyrics.forEach((_,i)=>{const d=document.createElement('i');d.className='dot'+(i===0?' active':'');progress.appendChild(d)});
   function showLyric(){
     const text=lyrics[index]; lyric.classList.remove('fade'); void lyric.offsetWidth; lyric.innerHTML=`<p>${text}</p>`; lyric.classList.add('fade');
@@ -139,11 +123,6 @@
   }
   document.addEventListener('pointerdown',event=>{if(event.isPrimary)releasePetals(event.clientX,event.clientY)});
   document.getElementById('whatsappShare').addEventListener('click',()=>{const shareUrl='https://akshayashtekar1212-max.github.io/alfaz-greetings/';const message=`Alfaz — Teri Meri Kahani\n${shareUrl}`;window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer')});
-  function closeYouTube(){youtubePlayer.src='';youtubeModal.classList.remove('open');musicButton.focus();}
-  musicButton.addEventListener('click',()=>{youtubePlayer.src='https://www.youtube-nocookie.com/embed/dKc1mYhVFkE?autoplay=1&rel=0';youtubeModal.classList.add('open');document.getElementById('youtubeClose').focus();});
-  document.getElementById('youtubeClose').addEventListener('click',closeYouTube);
-  youtubeModal.addEventListener('click',event=>{if(event.target===youtubeModal)closeYouTube();});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&youtubeModal.classList.contains('open'))closeYouTube();});
 </script>
 </body>
 </html>
